@@ -1,0 +1,150 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #fdf7f4;
+    color: #2e2e2e;
+    line-height: 1.8;
+}
+
+/* Sections animation base */
+section {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 1.2s ease;
+}
+
+/* Hero */
+.hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    color: #ffffff;
+
+    background:
+        linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+        url("background.jpg") center/cover no-repeat;
+
+    animation: zoomSlow 25s ease-in-out infinite;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 600;
+}
+
+.hero .name {
+    margin-top: 20px;
+    font-size: 1.2rem;
+    opacity: 0.85;
+}
+
+/* Glow overlay */
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(255,255,255,0.15), transparent 70%);
+    animation: pulseGlow 6s ease-in-out infinite;
+}
+
+/* Letter */
+.letter {
+    max-width: 900px;
+    margin: 80px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+#openNote {
+    background: none;
+    border: 1px solid #d6b2a2;
+    padding: 14px 28px;
+    font-size: 1rem;
+    cursor: pointer;
+    border-radius: 30px;
+    transition: all 0.4s ease;
+}
+
+#openNote:hover {
+    background: #d6b2a2;
+    color: #fff;
+}
+
+.note {
+    margin-top: 40px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 40px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    animation: fadeIn 1s ease forwards;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Music */
+.music {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.music h2 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 30px;
+}
+
+.music iframe {
+    width: 90%;
+    max-width: 560px;
+    height: 315px;
+    border-radius: 12px;
+}
+
+/* Final */
+.final {
+    padding: 100px 20px;
+    text-align: center;
+}
+
+.final h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+}
+
+/* Animations */
+@keyframes zoomSlow {
+    0% { background-size: 100%; }
+    50% { background-size: 105%; }
+    100% { background-size: 100%; }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulseGlow {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.6; }
+}
